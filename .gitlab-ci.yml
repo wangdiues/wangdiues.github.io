@@ -1,9 +1,16 @@
 create-pages:
+  image: node:lts
+
   stage: deploy
+
+  before_script:
+    - npm ci
+
   script:
-    - mkdir .public
-    - cp -r * .public
-    - mv .public public
-  pages: true
+    - npm run build
+
+  pages:
+    publish: dist
+
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
