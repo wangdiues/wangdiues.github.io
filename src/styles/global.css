@@ -233,63 +233,63 @@ a[href] {
   border-color: var(--color-border-subtle);
 }
 
-.surface-panel {
-  border: 1px solid var(--color-border-subtle);
-  background: color-mix(in srgb, var(--color-bg-raised) 88%, transparent);
-  box-shadow: var(--shadow-card);
+/* Matte surfaces share one light source at the upper left. The hero
+   keeps its deep evergreen palette over moving footage in either theme. */
+:root, .dark-section {
+  --clay-face: #243734;
+  --clay-raised: #354c47;
+  --clay-light: rgb(220 255 238 / 17%);
+  --clay-shade: rgb(1 14 13 / 38%);
+  --clay-cast: rgb(5 17 16 / 26%);
+}
+:root[data-theme='light'] {
+  --clay-face: #f1eee5;
+  --clay-raised: #faf8f0;
+  --clay-light: rgb(255 255 255 / 90%);
+  --clay-shade: rgb(112 94 68 / 17%);
+  --clay-cast: rgb(59 49 30 / 14%);
+}
+:root, .dark-section {
+  --clay-panel: inset 3px 4px 7px var(--clay-light),
+    inset -5px -7px 13px var(--clay-shade),
+    0 3px 4px var(--clay-cast), 4px 12px 24px var(--clay-cast);
+  --clay-small: inset 2px 2px 3px var(--clay-light),
+    inset -2px -3px 4px var(--clay-shade), 1px 4px 6px var(--clay-cast);
+  --clay-down: inset 2px 3px 5px var(--clay-shade),
+    inset -2px -2px 4px var(--clay-light);
 }
 
-/* Glassmorphism system — restrained frosted panels that keep any video or
-   photography behind them visible rather than blocking it out. Compose with
-   a radius utility (e.g. rounded-[var(--radius-lg)]) and padding on the
-   consuming element; this class only owns the glass "material". */
-.glass-panel {
+/* Existing panel classes also serve the publication and project templates. */
+.surface-panel, .glass-panel {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--color-glass-border);
-  background: var(--color-glass-bg);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background: var(--clay-face);
+  border: 0;
+  box-shadow: var(--clay-panel);
 }
-
-.glass-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-glass-highlight), transparent);
-  opacity: 0.7;
-  pointer-events: none;
+.surface-panel, .glass-panel:not(.glass-panel-sm) { border-radius: 1.6rem; }
+.glass-panel-sm, .clay-button, #theme-toggle, #nav-toggle, .nav-cta {
+  box-shadow: var(--clay-small);
 }
-
-/* Higher-opacity variant for panels that need stronger legibility (long-form
-   text over busy footage) without losing the glass read entirely. */
-.glass-panel-strong {
-  background: var(--color-glass-bg-strong);
+.glass-panel-sm, #theme-toggle, #nav-toggle, .clay-secondary {
+  background-color: var(--clay-raised);
+  border-color: transparent;
 }
-
-/* Lighter blur for compact chrome (nav pills, tags) where a full 16px blur
-   would look heavier than the element itself. */
-.glass-panel-sm {
-  backdrop-filter: blur(var(--glass-blur-sm));
-  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-}
-
 .glass-panel-hover {
-  transition:
-    background-color 220ms ease,
-    border-color 220ms ease,
-    transform 220ms ease,
-    box-shadow 220ms ease;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
-
-.glass-panel-hover:hover,
-.glass-panel-hover:focus-visible {
-  background: var(--color-glass-bg-strong);
-  border-color: var(--color-accent-gold);
-  transform: translateY(-2px);
+.glass-panel-hover:is(:hover,:focus-visible) {
+  background-color: var(--clay-raised);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .glass-panel-hover:hover { transform: translateY(-2px); }
+}
+:is(a.glass-panel, .clay-button, #film, #theme-toggle, #nav-toggle, .nav-cta):active {
+  box-shadow: var(--clay-down);
+  transform: translateY(1px);
+}
+:root[data-theme="light"] .nav-cta { background-color: #81590f; color: white; }
+.impact-tile { overflow-wrap: anywhere; }
 
 /* Typography system helpers -------------------------------------------- */
 
@@ -385,16 +385,6 @@ a[href] {
   }
 }
 
-/* Rounded, raised controls with a recessed shadow on press. */
-.hero .hero-chip, .hero .hero-award-badge, .hero .glass-panel,
-#film, #theme-toggle, #nav-toggle, .nav-cta, .impact-tile {
-  box-shadow: inset 2px 3px 5px rgb(255 255 255 / 24%),
-    inset -3px -4px 7px rgb(0 0 0 / 19%), 0 6px 14px rgb(0 0 0 / 18%);
-}
-.hero a:active, #film:active, .impact-tile:active {
-  box-shadow: inset 2px 3px 6px rgb(0 0 0 / 28%);
-}
-.impact-tile { border-radius: 1.4rem; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .hero .hero-subtitle { overflow-wrap: anywhere; }
 }

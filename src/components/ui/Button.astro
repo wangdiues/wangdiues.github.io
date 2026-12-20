@@ -10,14 +10,14 @@ interface Props {
 
 const { href, variant = 'primary', size = 'md', external = false, download, class: className = '' } = Astro.props;
 
-const base = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border font-semibold transition duration-200 active:scale-[0.98]';
+const base = 'clay-button inline-flex min-h-11 items-center justify-center gap-2 rounded-full border font-semibold transition duration-200 active:scale-[0.98]';
 const sizes = {
   sm: 'px-4 py-2 text-sm',
   md: 'px-6 py-2.5 text-sm sm:text-base',
 } as const;
 const variants = {
   primary: 'border-[var(--color-accent-solid)] bg-[var(--color-accent-solid)] text-[var(--color-on-accent-solid)] hover:border-[var(--color-accent-hover)] hover:bg-[var(--color-accent-hover)] hover:text-[var(--color-bg-base)]',
-  secondary: 'border-[var(--color-text-primary)]/70 bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent-gold-solid)] hover:bg-[var(--color-accent-gold-solid)] hover:text-[var(--color-on-accent-gold-solid)]',
+  secondary: 'clay-secondary border-[var(--color-text-primary)]/70 bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent-gold-solid)] hover:bg-[var(--color-accent-gold-solid)] hover:text-[var(--color-on-accent-gold-solid)]',
   ghost: 'border-transparent px-2 text-[var(--color-text-muted)] underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline',
 } as const;
 ---

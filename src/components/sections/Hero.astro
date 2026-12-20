@@ -118,23 +118,11 @@ const heroVideo = {
 </section>
 
 <style is:global>
-  /* is:global — TagPill/Button are child components with their own Astro
-     scope hash, so a normally-scoped selector here couldn't reach the glass
-     panel they render internally (see the .hero .glass-panel rule below).
-     Every rule stays qualified by .hero or a hero-specific class name (none
-     of which exist elsewhere — verified) so nothing leaks to other sections.
-
-     Hero-scoped video layer. `isolate` on the section keeps this local so it
-     never competes with the page-wide fixed background (VideoBackground)
-     used by every other section, or the nav. The clip itself is shown at
-     full, unfiltered quality — no brightness/contrast/saturate/blur, no
-     darkening overlay. Any blur below belongs to the small glass UI panels
-     sitting on top of it, never to the video layer itself. */
   .hero .badge-label { align-self: flex-start; }
   .hero .hero-subtitle {
     align-self: flex-start;
-    background: rgb(10 20 30 / 64%);
-    backdrop-filter: blur(8px);
+    background: var(--clay-face);
+    box-shadow: var(--clay-small);
     border-radius: 14px;
     padding: .45rem .8rem;
   }
@@ -166,7 +154,7 @@ const heroVideo = {
     }
   }
 
-  /* PORTRAIT — a large, self-contained glass frame. Below lg it's a single
+  /* PORTRAIT — a rounded, sculpted frame. Below lg it's a single
      grid item in its own row, so `height: 100%` has no determinate track to
      stretch against and collapses to the image's raw (very tall) intrinsic
      ratio — a fixed aspect-ratio keeps it a sane, determinate size there.
@@ -181,15 +169,19 @@ const heroVideo = {
     max-width: 15rem;
     margin-inline: auto;
     aspect-ratio: 4 / 5;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 12px 40px rgba(0, 0, 0, 0.35);
-    border-radius: 20px;
-    padding: 0.75rem;
+    background: var(--clay-raised);
+    box-shadow: var(--clay-panel);
+    border-radius: 2.2rem;
+    padding: 0.95rem;
+    position: relative;
+  }
+  .hero .hero-portrait-frame::after {
+    content: '';
+    position: absolute;
+    inset: .95rem;
+    border-radius: 1.35rem;
+    box-shadow: inset 3px 4px 9px rgb(3 18 15 / 38%), inset -2px -2px 4px var(--clay-light);
+    pointer-events: none;
   }
 
   @media (min-width: 1024px) {
@@ -214,24 +206,17 @@ const heroVideo = {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    border-radius: 14px;
+    border-radius: 1.35rem;
+    background: linear-gradient(135deg,#82978b,#485e57);
   }
 
-  /* PROFILE CARD — a plain full-width block (not sharing a grid column with
-     the portrait any more), so it uses the whole site-shell content width
-     instead of a constrained left column. Holds the scannable facts: chips,
-     award badges, and the contact row. */
-  .hero .profile-card {
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    padding: 1.5rem;
+  .hero .profile-card, .hero .hero-bio-card {
+    background: var(--clay-face);
+    box-shadow: var(--clay-panel);
+    border-radius: 1.75rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
   }
 
-  /* Specialization chips — small glass pills matching the TagPill language
-     used elsewhere on the page, instead of a dot-separated run-on line. */
   .hero .hero-chip {
     display: inline-flex;
     align-items: center;
@@ -240,8 +225,8 @@ const heroVideo = {
     font-size: 0.7rem;
     font-weight: 500;
     color: #f7f3ea;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--clay-raised);
+    box-shadow: var(--clay-small);
   }
 
   /* Award badges — compact pills instead of two stacked, divider-separated
@@ -259,20 +244,15 @@ const heroVideo = {
     white-space: normal;
     text-align: left;
     color: var(--color-accent-gold);
-    background: color-mix(in srgb, var(--color-accent-gold) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-accent-gold) 35%, transparent);
-    transition: color 0.2s ease, background 0.2s ease;
+    background: #55472e;
+    box-shadow: var(--clay-small);
+    color: #ffe4a4;
   }
-
-  a.hero-award-badge:hover {
-    color: var(--color-accent-gold-hover);
-    background: color-mix(in srgb, var(--color-accent-gold) 20%, transparent);
-  }
-
+  .hero a.hero-award-badge:hover { background: #645335; }
+  .hero a.hero-award-badge:active { box-shadow: var(--clay-down); }
   .hero .hero-award-badge-static {
     color: #f7f3ea;
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.16);
+    background: var(--clay-raised);
   }
 
   .hero .hero-contact-sep {
@@ -315,19 +295,6 @@ const heroVideo = {
     line-height: 1.6;
   }
 
-  /* BIO CARD — same warm-glass language as .profile-card but lighter and
-     less opaque, so the long-form paragraph reads as its own "read this for
-     depth" tier rather than more of the scannable card above it. Runs the
-     full site-shell width, below both the headline and the portrait. */
-  .hero .hero-bio-card {
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 1.75rem 2rem;
-  }
-
   /* 3d. Links — gold, brightening on hover. */
   .hero .hero-link {
     color: var(--color-accent-gold);
@@ -339,20 +306,7 @@ const heroVideo = {
     color: var(--color-accent-gold-hover);
   }
 
-  /* The small eyebrow pill and tag pills still sit directly on the
-     unfiltered video (outside the now-opaque profile-card), so they keep
-     the text-shadow that lifts them off the brightest parts of the clip. */
-  .hero .glass-panel {
-    text-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.85),
-      0 1px 14px rgba(0, 0, 0, 0.6);
-  }
-
-  .hero .hero-subtitle {
-    color: var(--color-accent-gold);
-    text-shadow:
-      0 1px 14px rgba(0, 0, 0, 0.45),
-      0 1px 3px rgba(0, 0, 0, 0.6);
-  }
+  .hero .hero-subtitle { color: var(--color-accent-gold); }
+  .hero .glass-panel { text-shadow: none; }
 </style>
 

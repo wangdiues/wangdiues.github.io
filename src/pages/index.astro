@@ -71,7 +71,7 @@ const personJsonLd = JSON.stringify({
 
 <style is:global>
   /* Defer off-screen layout while preserving space for anchor navigation. */
-  #main:has(.hero) > :is(#gallery, #highlights, #experience, #about, #code, #contact, #work) {
+  #main:has(.hero):not(:has(:target)) > :is(#gallery, #highlights, #experience, #about, #code, #contact, #work) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 55rem;
   }
