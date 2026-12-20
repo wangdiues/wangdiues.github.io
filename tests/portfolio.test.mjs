@@ -17,3 +17,11 @@ test('BibTeX downloads escape special characters without altering the text', () 
   const page = read('src/pages/publications/[slug].astro');
   assert.ok(page.includes(String.raw`.replace(/[&%_#]/g,'\\$&')`));
 });
+
+test('the footer links to the GitHub, Netlify and GitLab copies of the site', () => {
+  const config = read('src/config.ts');
+  for (const host of ['wangdiues.github.io', 'wangdiues.netlify.app', 'wangdiues-github-io-127c51.gitlab.io']) {
+    assert.ok(config.includes(`href: "https://${host}/"`), host);
+  }
+  assert.match(read('src/components/Footer.astro'), /SITE_HOSTS\.map/);
+});

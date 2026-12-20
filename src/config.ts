@@ -26,6 +26,13 @@ export const SOCIAL = [
   },
 ];
 
+/** The same site is published on three hosts; GitHub Pages is the canonical one. */
+export const SITE_HOSTS = [
+  { label: "GitHub", href: "https://wangdiues.github.io/" },
+  { label: "Netlify", href: "https://wangdiues.netlify.app/" },
+  { label: "GitLab", href: "https://wangdiues-github-io-127c51.gitlab.io/" },
+];
+
 export type Repository = {
   name: string;
   description: string;

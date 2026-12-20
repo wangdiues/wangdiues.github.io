@@ -1,5 +1,5 @@
 ---
-import { SOCIAL } from '../config';
+import { SITE_HOSTS, SOCIAL } from '../config';
 ---
 
 <footer class="border-t border-[var(--color-border-subtle)] py-10">
@@ -32,5 +32,15 @@ import { SOCIAL } from '../config';
         }
       </ul>
     </div>
+    <nav class="mt-6 flex flex-wrap items-center gap-x-6 border-t border-[var(--color-border-subtle)] pt-4 text-sm" aria-label="This website on other hosts">
+      <span class="py-2 text-[var(--color-text-muted)]">View this website on</span>
+      {
+        SITE_HOSTS.map((host) => (
+          <a class="inline-flex min-h-11 items-center underline hover:text-[var(--color-accent-gold)]" href={host.href}>
+            {host.label}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </footer>
