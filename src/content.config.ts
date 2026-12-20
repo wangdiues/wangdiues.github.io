@@ -38,6 +38,9 @@ const caseStudies = defineCollection({
     region: z.string(),
     focus: z.string(),
     impact: z.string(),
+    question: z.string().optional(),
+    role: z.string().optional(),
+    resources: z.array(z.object({label:z.string(), href:z.string().regex(/^(https:\/\/|\/)/)})).default([]),
     methods: z.array(z.string()).default([]),
     project: z
       .object({

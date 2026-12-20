@@ -6,8 +6,10 @@ import TagPill from '../ui/TagPill.astro';
 import { contentSlug } from '../../lib/content-id';
 import { caseStudyAssets, caseStudyPreviewAssets } from '../../data/case-study-assets';
 
+const priority = ['connected-skies-great-hornbills','conflict-to-coexistence','camera-trap-monitoring'];
+const rank = (id:string) => priority.indexOf(contentSlug(id)) < 0 ? 3 : priority.indexOf(contentSlug(id));
 const studies = (await getCollection('case-studies')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  (a, b) => rank(a.id) - rank(b.id) || b.data.date.valueOf() - a.data.date.valueOf()
 );
 
 const panels = studies.map((study) => {
@@ -31,8 +33,8 @@ const panels = studies.map((study) => {
     <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
       <SectionHeading
         eyebrow="Selected work"
-        title="Applied programmes with management-level consequences."
-        lede="Field evidence, spatial analysis, and operative outputs — plans, strategies, and monitoring systems designed for use. Hover a title, or tap it to open the full case study."
+        title="Conservation in the field"
+        lede="From tracking great hornbills to helping communities live alongside elephants, these projects connect field research with decisions in southern Bhutan."
       />
       <a href="/publications" class="link-arrow text-sm font-semibold text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">Browse all research outputs</a>
     </div>
@@ -40,7 +42,7 @@ const panels = studies.map((study) => {
     <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-14">
       <ul id="work-list" class="border-t border-[var(--color-text-primary)]">
         {
-          panels.map(({ study, href, initial }, index) => (
+          panels.map(({ study, href }, index) => (
             <li class="border-b border-[var(--color-text-primary)]" data-active={index === 0 ? 'true' : undefined}>
               <a
                 href={href}
@@ -57,13 +59,14 @@ const panels = studies.map((study) => {
                   </span>
                   <span class="project-list-title min-w-0 font-heading text-xl leading-snug text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-text-primary)] sm:text-2xl [[data-active='true']_&]:text-[var(--color-text-primary)]">
                     {study.data.title}
+                    {index < 3 && <span class="mt-2 block font-sans text-sm leading-relaxed">{study.data.question ?? study.data.focus}</span>}
                   </span>
                   <span class="mt-1 shrink-0 text-[var(--color-text-primary)] opacity-0 transition-opacity group-hover:opacity-100 [[data-active='true']_&]:opacity-100" aria-hidden="true">
                     ↗
                   </span>
                 </span>
-                <span class="hidden shrink-0 max-w-[14rem] truncate pt-2 text-right text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase sm:block">
-                  {initial === 'B' ? study.data.region : study.data.region}
+                <span class="hidden shrink-0 max-w-[10rem] truncate pt-2 text-right text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase sm:block">
+                  {study.data.region}
                 </span>
               </a>
             </li>
@@ -71,10 +74,10 @@ const panels = studies.map((study) => {
         }
       </ul>
 
-      <div class="lg:sticky lg:top-28">
+      <div class="hidden lg:sticky lg:top-28 lg:block">
         <div
           id="work-preview"
-          class="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-text-primary)] bg-[var(--color-bg-raised)]"
+          class="relative h-[36rem] w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-text-primary)] bg-[var(--color-bg-raised)]"
         >
           {
             panels.map(({ study, href, image, alt, objectPosition, initial }, index) => (
@@ -93,7 +96,7 @@ const panels = studies.map((study) => {
                     alt={alt ?? ''}
                     widths={[420, 640, 840]}
                     sizes="(min-width: 1024px) 26rem, 90vw"
-                    loading={index === 0 ? 'eager' : 'lazy'}
+                    loading="lazy"
                     class="h-full w-full object-cover"
                     style={objectPosition ? `object-position: ${objectPosition}` : undefined}
                   />
@@ -138,7 +141,7 @@ const panels = studies.map((study) => {
 
   function activate(index: number) {
     for (const item of items) {
-      item.closest('li')?.toggleAttribute('data-active', item.dataset.index === String(index));
+      item.closest('li')?.setAttribute('data-active', String(item.dataset.index === String(index)));
     }
     for (const panel of panels) {
       const active = panel.dataset.index === String(index);

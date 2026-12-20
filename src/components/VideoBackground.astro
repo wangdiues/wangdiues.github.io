@@ -1,10 +1,13 @@
 ---
+import { smallestFirst } from '../lib/video-sources';
+
 // Fixed, muted, looping video background. Sits behind all content like
 // ConstellationCanvas does elsewhere, but shows footage instead of the
 // animated node graph. Heavily scrimmed and desaturated so any clip reads
 // as ambient texture for a dark portfolio rather than a bright travel clip,
 // and never intercepts pointer or keyboard interaction. Falls back to a
-// static poster frame under prefers-reduced-motion so nothing autoplays.
+// static poster frame on phones, slow or data-saver connections, and under
+// prefers-reduced-motion (see lib/ambient-video.ts).
 //
 // Brightness/contrast/saturation and scrim strength all read from the
 // global --video-* design tokens (tokens/tokens.json -> tokens.css) by
@@ -52,10 +55,13 @@ const styleVars = [
 ---
 
 <div class="video-background" aria-hidden="true" style={styleVars}>
-  <video autoplay muted loop playsinline preload="auto" poster={poster}>
-    <source src={webm} type="video/webm" />
-    <source src={mp4} type="video/mp4" />
-  </video>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={poster}
+    data-sources={smallestFirst(webm, mp4)}></video>
   <div class="scrim"></div>
 </div>
 
@@ -105,15 +111,7 @@ const styleVars = [
 </style>
 
 <script>
-  const videos = document.querySelectorAll<HTMLVideoElement>('.video-background video');
+  import { initAmbientVideos } from '../lib/ambient-video';
 
-  document.addEventListener('visibilitychange', () => {
-    for (const video of videos) {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-    }
-  });
+  if (document.querySelector('#film')) initAmbientVideos('.video-background video', true);
 </script>

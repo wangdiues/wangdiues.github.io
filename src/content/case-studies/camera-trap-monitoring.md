@@ -1,4 +1,7 @@
 ---
+question: "How can we monitor wildlife across three connected landscapes?"
+role: "Camera-trap network design and monitoring"
+resources: [{"label":"Camera-trap analysis code","href":"https://github.com/wangdiues/camtrap_ecology_analytics"},{"label":"Tiger activity research","href":"/publications/risk-partitioning/"}]
 title: "Camera Trap Monitoring Across Royal Manas, Phibsoo, and Biological Corridor 03"
 date: 2022-03-01
 region: "South-central Bhutan across protected areas and corridor landscapes"

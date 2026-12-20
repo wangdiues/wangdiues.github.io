@@ -1,4 +1,7 @@
 ---
+question: "How should Sarpang balance conservation and resource use over the next decade?"
+role: "Prepared the 2026–2036 divisional plan"
+resources: [{"label":"Sarpang management plan","href":"/publications/sarpang-forest-division-management-plan/"}]
 title: "Divisional Forest Office Management Plan"
 date: 2024-06-01
 region: "Sarpang Forest Division, Bhutan"

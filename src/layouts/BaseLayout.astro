@@ -2,8 +2,6 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import CustomCursor from '../components/CustomCursor.astro';
-import ConstellationCanvas from '../components/ConstellationCanvas.astro';
 import VideoBackground from '../components/VideoBackground.astro';
 
 interface Props {
@@ -113,10 +111,10 @@ const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
           overlayBottom={videoOverlayBottom}
         />
       ) : (
-        <ConstellationCanvas />
+        null
       )
     }
-    <CustomCursor />
+
     <slot />
   </body>
 </html>

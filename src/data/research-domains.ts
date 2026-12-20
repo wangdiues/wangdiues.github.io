@@ -15,6 +15,13 @@ export type ResearchDomain = {
 // each repo's actual GitHub description (checked via `gh api`, not guessed).
 export const RESEARCH_DOMAINS: ResearchDomain[] = [
   {
+    id: 'field-tools',
+    title: 'Mapping and public service',
+    icon: 'forest',
+    blurb: 'Tools for mapping fire, monitoring land cover and coordinating projects.',
+    repos: [{"name":"forest_fire_burn_severity","tags":["Remote sensing","QGIS"]},{"name":"Thimphu-WUI-Workshop","tags":["Fire planning","R"]},{"name":"lulc-mapping-training","tags":["Earth Engine","Training"]},{"name":"layguel360-v0","tags":["Next.js","Public service"]}],
+  },
+  {
     id: 'wildlife-movement',
     title: 'Wildlife Movement & Conservation Analytics',
     icon: 'wildlife',
@@ -68,6 +75,8 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     icon: 'education',
     blurb: 'Open teaching materials and institutional readiness training.',
     repos: [
+      {"name":"advanced-camera-trap-analytics","tags":["Camera traps","Training"]},
+      {"name":"quantEcolWorkshop","tags":["Ecology"]},
       { name: 'men201-forest-mensuration', tags: ['HTML', 'Forestry Education'] },
       { name: 'Bhutan_HFLD_Readiness_Training', tags: ['Policy', 'Training'] },
     ],

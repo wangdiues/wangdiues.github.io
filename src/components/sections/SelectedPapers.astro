@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { contentSlug } from '../../lib/content-id';
+import SectionHeading from '../ui/SectionHeading.astro';
+const papers = (await getCollection('publications', p => p.data.status === 'published'))
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0,3);
+---
+<section class="site-shell section-space" aria-label="Selected publications">
+  <SectionHeading eyebrow="Peer-reviewed research" title="Selected publications" />
+  <ol class="mt-10">
+    {papers.map(({id,data}) => (
+      <li class="grid gap-4 border-t border-[var(--color-border-subtle)] py-7 md:grid-cols-[6rem_1fr_10rem]">
+        <span class="font-heading text-3xl text-[var(--color-accent-gold)]">{data.year}</span>
+        <div>
+          <h3 class="font-heading text-xl leading-snug sm:text-2xl"><a class="hover:underline" href={'/publications/'+contentSlug(id)+'/'}>{data.title}</a></h3>
+          <p class="mt-3 text-sm text-[var(--color-text-muted)]">{data.venue}</p>
+        </div>
+        <div class="flex gap-6 text-sm text-[var(--color-accent)] md:justify-end">
+          <a class="py-3 underline" href={'/publications/'+contentSlug(id)+'/#citation-text'}>Cite</a>
+          {data.pdf && <a class="py-3 underline" href={data.pdf}>PDF ↓</a>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <a class="inline-block py-4 font-semibold underline" href="/publications/">Browse all papers, manuscripts and plans →</a>
+</section>

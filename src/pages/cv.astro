@@ -124,6 +124,7 @@ const professionalDevelopment = [
           ))
         }
       </p>
+      <a class="no-print inline-block py-4 underline" href="/Wangdi_CV_2026.pdf" download>Download CV (PDF) ↓</a>
     </header>
 
     <section class="cv-section">
@@ -200,7 +201,7 @@ const professionalDevelopment = [
       <h2>Experience</h2>
       {
         jobs.map((job) => (
-          <div class="mb-5">
+          <div class="mb-5 border-l-2 border-[var(--color-accent)] pl-5">
             <p class="font-semibold">{job.data.title} — {job.data.company}</p>
             <p class="text-sm opacity-80">
               {job.data.location} · {job.data.range}
@@ -257,7 +258,7 @@ const professionalDevelopment = [
           REPOSITORIES.map((repo) => (
             <li>
               <a href={`${GITHUB_PROFILE}/${repo.name}`} target="_blank" rel="noopener noreferrer">
-                {repo.name}
+                {repo.title ?? repo.name.replace(/[_-]+/g, " ")}
               </a>{' '}
               — {repo.description}
               {repo.language && ` (${repo.language})`}

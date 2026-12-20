@@ -89,7 +89,7 @@ test('shared UI foundations preserve keyboard and reduced-motion access', () => 
   assert.match(navigation, /aria-expanded="false"/);
   assert.match(navigation, /event\.key === 'Escape'/);
   assert.match(navigation, /h-11 w-11/);
-  assert.match(navigation, /Open Science & Reproducible Research/);
+  assert.match(navigation, /GitHub projects/);
   assert.match(navigation, /xl:hidden/);
   assert.match(navigation, /max-width: 1279px/);
 });
@@ -104,16 +104,16 @@ test('the hero is professionally structured, portrait-led, semantic, and image-o
   assert.doesNotMatch(hero, /I turn field evidence into decisions for living landscapes/);
   assert.match(hero, /<h1[^>]*>[\s\S]*Wangdi[\s\S]*<\/h1>/);
   assert.match(hero, /Senior Forestry Officer/);
-  assert.match(hero, /Biodiversity, Climate &amp; Forest Governance/);
-  assert.match(hero, /Community-Based NWFP Management/);
+  assert.match(hero, /Explore projects/);
+  assert.match(hero, /Download CV/);
   assert.match(hero, /2026 CLP Future Conservationist Team Award Winner/);
-  assert.match(hero, /Meritorious Promotion/);
-  assert.match(hero, /Professional Profile/);
-  assert.match(hero, /ResearchGate/);
+  assert.match(read('src/pages/cv.astro'), /Meritorious Promotion/);
+  assert.match(read('src/components/sections/About.astro'), /Research interests/);
+  assert.match(read('src/config.ts'), /ResearchGate/);
   assert.match(hero, /import \{ Image \} from 'astro:assets'/);
   assert.match(hero, /wangdi-profile-cutout-hd\.png/);
   assert.match(hero, /alt="Portrait of Wangdi"/);
-  assert.match(hero, /object-fit:\s*cover/);
+  assert.match(hero, /object-fit:\s*contain/);
   assert.match(hero, /fetchpriority="high"/);
   assert.match(hero, /sizes="\(min-width: 1024px\)/);
   assert.match(homepage, /title="Wangdi \| Conservation research/);
@@ -149,23 +149,11 @@ test('career highlights are an accessible, indexed evidence summary linked to th
   assert.equal((highlights.match(/label:/g) ?? []).length, 8);
 });
 
-test('the constellation canvas is ambient, non-blocking, and respects reduced motion', () => {
-  const canvas = read('src/components/ConstellationCanvas.astro');
+test('home uses one optional background clip and a native pointer', () => {
   const layout = read('src/layouts/BaseLayout.astro');
-
-  assert.match(layout, /<ConstellationCanvas \/>/);
-  assert.match(canvas, /pointer-events:\s*none/);
-  assert.match(canvas, /prefers-reduced-motion:\s*reduce\)\s*\{\s*#constellation-canvas\s*\{\s*display:\s*none/);
-  assert.match(canvas, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches/);
-  assert.match(canvas, /document\.addEventListener\('visibilitychange'/);
-  assert.match(canvas, /aria-hidden="true"/);
-
-  // body has no stacking context of its own by default, so a z-index: -1
-  // canvas (or the grid decor) paints BEHIND body's own opaque background
-  // instead of above it — confirmed live: the canvas drew real pixels but
-  // nothing appeared on screen until body got a stacking-context trigger.
-  const globalStyles = read('src/styles/global.css');
-  assert.match(globalStyles, /body\s*\{[^}]*isolation:\s*isolate/);
+  assert.doesNotMatch(layout, /<ConstellationCanvas|<CustomCursor/);
+  assert.doesNotMatch(read('src/pages/index.astro'), /background="video"/);
+  assert.match(read('src/components/sections/Hero.astro'), /Pause video/);
 });
 
 test('publication status badges use the three-accent NVIDIA palette with real semantic meaning', () => {

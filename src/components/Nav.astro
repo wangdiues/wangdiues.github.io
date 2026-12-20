@@ -6,9 +6,9 @@ const items = [
   { href: '/#about', label: 'About', section: 'about' },
   { href: '/#work', label: 'Projects', section: 'work' },
   { href: '/#experience', label: 'Experience', section: 'experience' },
-  { href: '/#code', label: 'Open Science & Reproducible Research', section: 'code' },
+  { href: '/#code', label: 'GitHub projects', section: 'code' },
   { href: '/publications', label: 'Publications', route: '/publications' },
-  { href: '/explore', label: 'Map', route: '/explore' },
+  { href: '/cv/', label: 'CV', route: '/cv' },
   { href: '/#contact', label: 'Contact', section: 'contact' },
 ];
 
@@ -22,8 +22,8 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
     class="site-shell relative flex h-20 items-center justify-between"
   >
     <a href="/" class="group order-1 flex min-h-11 items-center gap-3 pr-3 font-heading text-lg font-semibold text-[var(--color-text-primary)]">
-      <span class="glass-panel glass-panel-sm glass-panel-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-1.5">
-        <Image src={logo} alt="Wangdi" width={40} height={40} class="h-full w-full object-contain" />
+      <span class="bg-white/90 flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-1.5">
+        <Image src={logo} alt="" width={40} height={40} class="h-full w-full object-contain" />
       </span>
       <span class="sr-only">Wangdi — Home</span>
     </a>
@@ -72,7 +72,7 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
     </div>
 
     <ul
-      id="nav-links"
+      id="nav-links" style="max-height:calc(100dvh - 7rem);overflow-y:auto"
       class="absolute left-0 right-0 top-[calc(100%+0.75rem)] order-2 hidden flex-col gap-1 rounded-[var(--radius-lg)] p-3 xl:static xl:flex xl:flex-row xl:items-center xl:gap-0 xl:p-0"
     >
       {
@@ -102,19 +102,15 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
 <style>
   #site-header.is-scrolled {
     border-color: var(--color-glass-border);
-    background: var(--color-glass-bg-strong);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
+    background: var(--color-bg-base);
     box-shadow: var(--shadow-glass);
   }
 
   @media (max-width: 1279px) {
     #nav-links {
       border: 1px solid var(--color-glass-border);
-      background: var(--color-glass-bg-strong);
+      background: var(--color-bg-base);
       box-shadow: var(--shadow-glass);
-      backdrop-filter: blur(var(--glass-blur));
-      -webkit-backdrop-filter: blur(var(--glass-blur));
     }
   }
 

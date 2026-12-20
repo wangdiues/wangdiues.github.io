@@ -27,6 +27,7 @@ const bg = SITE_VIDEOS['aerial-canopy'];
   <Nav />
   <main id="main" class="site-shell pb-24 pt-36 sm:pt-40">
     <SectionHeading
+      as="h1"
       eyebrow="GIS explorer"
       title="Research map."
       lede="Spatial context for the research on this site. Occurrence-level data is never published; sensitive layers appear only as aggregated extents after written clearance."
@@ -38,7 +39,14 @@ const bg = SITE_VIDEOS['aerial-canopy'];
     </div>
 
     <p id="map-status" class="sr-only" aria-live="polite"></p>
-    <div class="mt-12 grid gap-6 lg:grid-cols-[300px_1fr]">
+    {LAYERS.length === 0 ? (
+      <section class="mt-12 border-t border-[var(--color-border-subtle)] py-10">
+        <h2 class="font-heading text-3xl">Fieldwork in southern Bhutan</h2>
+        <p class="my-5 max-w-xl">Map layers are awaiting disclosure clearance. Explore the work in Biological Corridor 03 and Sarpang through these public project summaries.</p>
+        <a class="block py-3 underline" href="/case-studies/bc03-plan/">Planning for connected forests →</a>
+        <a class="block py-3 underline" href="/case-studies/conflict-to-coexistence/">Living alongside elephants →</a>
+      </section>
+    ) : <div class="mt-12 grid gap-6 lg:grid-cols-[300px_1fr]">
       <aside class="surface-panel h-fit rounded-[var(--radius-lg)] p-5 lg:sticky lg:top-28">
         <h2 class="mb-4 text-xs font-semibold tracking-[0.16em] text-paper-50 uppercase">Layers</h2>
         <fieldset id="layer-panel" class="space-y-2" data-layers={layersJson}>
@@ -71,7 +79,7 @@ const bg = SITE_VIDEOS['aerial-canopy'];
           </p>
         </noscript>
       </div>
-    </div>
+    </div>}
   </main>
   <Footer />
 </BaseLayout>
@@ -197,6 +205,7 @@ const bg = SITE_VIDEOS['aerial-canopy'];
 
     status!.textContent = layers.length === 0 ? 'No map layers are published.' : 'Loading approved map layers.';
 
+    if (!layers.length) return;
     await Promise.all(
       layers.map(async (layer) => {
         const label = document.createElement('label');

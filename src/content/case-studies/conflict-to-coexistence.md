@@ -1,4 +1,7 @@
 ---
+question: "Where should communities and forest officers focus their response to elephant conflict?"
+role: "Strategy development for Dekiling and Gakiling"
+resources: [{"label":"Dekiling strategy","href":"/publications/coexistence-strategy-dekiling/"},{"label":"Gakiling strategy","href":"/publications/coexistence-strategy-gakiling/"},{"label":"Elephant movement code","href":"https://github.com/wangdiues/elephant_movement_ecology"}]
 title: "Conflict-to-Coexistence Strategy for Human-Elephant Conflict Mitigation"
 date: 2025-01-01
 region: "Sarpang Forest Division, Bhutan"

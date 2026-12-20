@@ -6,7 +6,8 @@ date: 2026-06-30
 venue: "Bhutan Journal of Natural Resources & Development 13(1), 14–36"
 authors: "Karma Orong, Sangay Dorjee & Wangdi"
 doi: "10.17102/cnr.2026.111"
-external: "https://doi.org/10.17102/cnr.2026.111"
+# The journal has not registered this DOI yet (checked 2026-12-20). Remove `external` once it resolves.
+external: "https://www.bjnrd.org/index.php/bjnrd/article/view/222"
 pdf: "/publications/wild-edible-medicinal-plants.pdf"
 rightsLicense: "Open access (BJNRD)"
 tags:

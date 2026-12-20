@@ -3,9 +3,11 @@ interface Props {
   eyebrow: string;
   title: string;
   lede?: string;
+  /** Use h1 when this heading is the page title. */
+  as?: 'h1' | 'h2';
 }
 
-const { eyebrow, title, lede } = Astro.props;
+const { eyebrow, title, lede, as: Heading = 'h2' } = Astro.props;
 ---
 
 <div class="max-w-3xl">
@@ -13,6 +15,6 @@ const { eyebrow, title, lede } = Astro.props;
     <span class="h-px w-9 bg-[var(--color-accent-gold)]" aria-hidden="true"></span>
     <p class="eyebrow">{eyebrow}</p>
   </div>
-  <h2 class="text-balance text-h2 tracking-[-0.055em] text-[var(--color-text-primary)]">{title}</h2>
+  <Heading class="text-balance text-h2 tracking-[-0.055em] text-[var(--color-text-primary)]">{title}</Heading>
   {lede && <p class="mt-5 max-w-2xl text-lead text-[var(--color-text-muted)]">{lede}</p>}
 </div>

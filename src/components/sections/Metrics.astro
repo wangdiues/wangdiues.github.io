@@ -2,14 +2,19 @@
 import { getCollection } from 'astro:content';
 
 const pubs = await getCollection('publications');
+const published = pubs.filter((p) => p.data.status === 'published').length;
+const inPreparation = pubs.filter((p) => p.data.status === 'in-preparation').length;
 const underReview = pubs.filter((p) => p.data.status === 'under-review').length;
 const reports = pubs.filter((p) => p.data.status === 'report').length;
 
+const studies = await getCollection('case-studies');
 const metrics = [
-  { value: String(pubs.length), label: 'Publications, plans & strategies' },
-  { value: String(underReview), label: 'Manuscripts under review' },
-  { value: String(reports), label: 'Management plans & strategies delivered' },
-  { value: '100+', label: 'Species documented through camera-trap monitoring' },
+  { value: String(published), label: 'Peer-reviewed publications', href: '/publications/?status=published' },
+  { value: String(underReview), label: 'Under review', href: '/publications/?status=under-review' },
+  { value: String(inPreparation), label: 'In preparation', href: '/publications/?status=in-preparation' },
+  { value: String(reports), label: 'Plans & strategies', href: '/publications/?status=report' },
+  { value: String(studies.length), label: 'Field projects', href: '/#work' },
+  { value: '100+', label: 'Species recorded', href: '/case-studies/camera-trap-monitoring/' },
 ];
 ---
 
@@ -19,14 +24,13 @@ const metrics = [
       <p class="eyebrow">Measured impact</p>
       <p class="text-xs text-[var(--color-text-muted)]">Evidence, outputs, and monitoring reach</p>
     </div>
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
     {
-      metrics.map((m, index) => (
-        <div class="glass-panel relative min-h-44 rounded-[var(--radius-lg)] p-5 sm:p-6">
-          <span class="absolute right-4 top-4 text-[0.65rem] tracking-widest text-[var(--color-text-muted)]" aria-hidden="true">0{index + 1}</span>
-          <p class="stat-value text-5xl sm:text-6xl">{m.value}</p>
+      metrics.map((m) => (
+        <a href={m.href} class="group border-l border-[var(--color-border-subtle)] p-3 hover:underline">
+          <p class="stat-value text-4xl sm:text-5xl">{m.value}</p>
           <p class="mt-5 max-w-48 text-xs leading-relaxed text-[var(--color-text-muted)] sm:text-sm">{m.label}</p>
-        </div>
+        </a>
       ))
     }
     </div>

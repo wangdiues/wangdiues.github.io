@@ -7,7 +7,7 @@ import Footer from '../../components/Footer.astro';
 import ProjectGallery from '../../components/case-studies/ProjectGallery.astro';
 import Button from '../../components/ui/Button.astro';
 import TagPill from '../../components/ui/TagPill.astro';
-import { caseStudyAssets } from '../../data/case-study-assets';
+import { caseStudyPreviewAssets, caseStudyAssets } from '../../data/case-study-assets';
 import { caseStudyVideoBackgrounds } from '../../data/case-study-video-backgrounds';
 import { contentSlug } from '../../lib/content-id';
 
@@ -44,6 +44,7 @@ const galleryItems = project
   : [];
 
 const slug = contentSlug(study.id);
+const preview = caseStudyPreviewAssets[slug];
 const videoBackground = caseStudyVideoBackgrounds[slug];
 ---
 
@@ -222,7 +223,14 @@ const videoBackground = caseStudyVideoBackgrounds[slug];
         </div>
 
         <div class="prose mt-10 max-w-none text-[var(--color-text-muted)] [&_p]:mb-4">
+          {preview && <figure class="my-8"><Image src={preview.image} alt={preview.alt} widths={[400,720,1080]} sizes="(min-width:768px) 720px, 92vw" class="w-full rounded-lg" /><figcaption class="mt-2 text-sm">From Wangdi’s field archive · Bhutan</figcaption></figure>}
+          {study.data.question && <h2 class="my-4 font-heading text-3xl">{study.data.question}</h2>}
+          {study.data.role && <p class="mb-5"><strong>My role</strong> · {study.data.role}</p>}
           <Content />
+          {study.data.resources.length > 0 && <nav class="my-8 border-t pt-5" aria-label="Related work">
+            <h2 class="font-heading text-2xl">Related work</h2>
+            {study.data.resources.map(link => <a class="block py-3 underline" href={link.href}>{link.label} →</a>)}
+          </nav>}
         </div>
 
         <div class="mt-10">

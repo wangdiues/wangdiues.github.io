@@ -1,4 +1,7 @@
 ---
+question: "How can forest management maintain connections between Royal Manas and Phibsoo?"
+role: "Led corridor management planning"
+resources: [{"label":"Corridor management plan","href":"/publications/bc03-conservation-management-plan/"},{"label":"Connected Skies","href":"/case-studies/connected-skies-great-hornbills/"}]
 title: "Conservation Management Plan for Biological Corridor 03"
 date: 2023-02-01
 region: "Biological Corridor 03, Bhutan"

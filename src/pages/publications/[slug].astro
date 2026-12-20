@@ -5,7 +5,13 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import StatusBadge from '../../components/ui/StatusBadge.astro';
 import TagPill from '../../components/ui/TagPill.astro';
-import { formatCitation, splitAuthors, relatedCaseStudies } from '../../lib/citation';
+import {
+  formatCitation,
+  publisherUrl,
+  relatedCaseStudies,
+  scholarTags,
+  splitAuthors,
+} from '../../lib/citation';
 import { contentSlug } from '../../lib/content-id';
 import { SITE_VIDEOS } from '../../data/site-video-backgrounds';
 
@@ -22,6 +28,7 @@ export async function getStaticPaths() {
 const { pub } = Astro.props;
 const { Content } = await render(pub);
 const citation = formatCitation(pub);
+const articleUrl = publisherUrl(pub);
 const titleLength = pub.data.title.length;
 const titleScale = titleLength > 150 ? 'long' : titleLength > 95 ? 'medium' : 'standard';
 
@@ -35,14 +42,26 @@ const statusLabel = {
   report: 'Report',
 } as const;
 
+const fields = Object.fromEntries(scholarTags(pub, Astro.site!));
+const {title, authors, year, doi} = pub.data;
+const names = splitAuthors(authors.replace(/\s+et al\.?$/, ''));
+const journal = fields.citation_journal_title;
+const pages = fields.citation_firstpage && fields.citation_firstpage + '--' + fields.citation_lastpage;
+const bibFields = {title, author: names.join(' and ') + (/et al/.test(authors) ? ' and others' : ''), journal, year, volume:fields.citation_volume, number:fields.citation_issue, pages, doi};
+const bib = '@article{' + contentSlug(pub.id) + ',\n' + Object.entries(bibFields)
+  .filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+String(v).replace(/[&%_#]/g,'\\$&')+'}').join(',\n')+'\n}';
+const ris = ['TY  - JOUR', ...names.map(n=>'AU  - '+n), 'TI  - '+title, 'JO  - '+journal, 'PY  - '+year,
+  ...Object.entries({VL:fields.citation_volume,IS:fields.citation_issue,SP:fields.citation_firstpage,EP:fields.citation_lastpage,DO:doi})
+    .filter(([,v])=>v).map(([k,v])=>k+'  - '+v), 'ER  - '].join('\r\n');
 const jsonld = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'ScholarlyArticle',
+  '@type': pub.data.status === 'report' ? 'Report' : pub.data.status === 'published' ? 'ScholarlyArticle' : 'CreativeWork',
+  creativeWorkStatus: statusLabel[pub.data.status],
   headline: pub.data.title,
   author: splitAuthors(pub.data.authors).map((name) => ({ '@type': 'Person', name })),
-  datePublished: String(pub.data.year),
+  datePublished: ['report','published'].includes(pub.data.status) ? String(pub.data.year) : undefined,
   isPartOf: pub.data.venue,
-  url: pub.data.doi ? `https://doi.org/${pub.data.doi}` : `https://wangdiues.github.io/publications/${contentSlug(pub.id)}/`,
+  url: articleUrl ?? `https://wangdiues.github.io/publications/${contentSlug(pub.id)}/`,
   identifier: pub.data.doi,
 });
 ---
@@ -57,6 +76,7 @@ const jsonld = JSON.stringify({
   videoObjectPosition={bg.objectPosition}
 >
   <Fragment slot="head">
+    {scholarTags(pub, Astro.site!).map(([name, content]) => <meta name={name} content={content} />)}
     <script is:inline type="application/ld+json" set:html={jsonld} />
   </Fragment>
   <Nav />
@@ -89,14 +109,14 @@ const jsonld = JSON.stringify({
 
     <div class="mt-10 flex flex-wrap gap-3 text-sm">
       {
-        pub.data.doi && (
+        articleUrl && (
           <a
-            href={`https://doi.org/${pub.data.doi}`}
+            href={articleUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-11 items-center rounded-full border border-nvidia-green-400 bg-nvidia-green-400 px-5 py-2 font-medium text-ink-950 hover:-translate-y-0.5 hover:bg-nvidia-green-300"
           >
-            View at publisher (DOI)
+            {articleUrl.startsWith('https://doi.org/') ? 'View at publisher (DOI)' : 'View at publisher'}
           </a>
         )
       }
@@ -122,7 +142,11 @@ const jsonld = JSON.stringify({
 
     <div class="surface-panel mt-10 rounded-[var(--radius-lg)] p-6">
       <h2 class="text-xs font-medium tracking-wider text-paper-50 uppercase">Citation</h2>
-      <p id="citation-text" class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{citation}</p>
+      {pub.data.status === 'published' && <div class="flex gap-6 py-4">
+        <a class="underline" download={contentSlug(pub.id)+'.bib'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(bib)}>BibTeX ↓</a>
+        <a class="underline" download={contentSlug(pub.id)+'.ris'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(ris)}>RIS ↓</a>
+      </div>}
+      <p id="citation-text" style="scroll-margin-top:13rem" class="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{citation}</p>
       <button
         id="copy-citation"
         type="button"

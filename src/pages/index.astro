@@ -6,35 +6,74 @@ import Hero from '../components/sections/Hero.astro';
 import Metrics from '../components/sections/Metrics.astro';
 import About from '../components/sections/About.astro';
 import CareerHighlights from '../components/sections/CareerHighlights.astro';
+import SelectedPapers from "../components/sections/SelectedPapers.astro";
 import Approach from '../components/sections/Approach.astro';
 import Experience from '../components/sections/Experience.astro';
 import CaseStudies from '../components/sections/CaseStudies.astro';
 import CodePipelines from '../components/sections/CodePipelines.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import Contact from '../components/sections/Contact.astro';
+import { SOCIAL } from '../config';
+
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Wangdi',
+  url: Astro.site,
+  jobTitle: 'Senior Forestry Officer',
+  worksFor: {
+    '@type': 'GovernmentOrganization',
+    name: 'Department of Forests & Park Services, Bhutan',
+  },
+  knowsAbout: [
+    'Biodiversity conservation',
+    'Forest governance',
+    'Non-wood forest products',
+    'Species distribution modelling',
+    'GIS and remote sensing',
+  ],
+  sameAs: [
+    ...SOCIAL.filter((s) => ['LinkedIn', 'ORCID', 'GitHub'].includes(s.label)).map((s) => s.href),
+    'https://www.researchgate.net/profile/Wangdi-Wangdi-3',
+  ],
+});
 ---
 
 <BaseLayout
   title="Wangdi | Conservation research and forest governance in Bhutan"
   description="Wangdi's portfolio of biodiversity science, spatial ecology, climate resilience, and public forest governance in Bhutan."
-  background="video"
-  videoSrc="/video/site/aerial-canopy.mp4"
-  videoWebm="/video/site/aerial-canopy.webm"
-  videoPoster="/video/site/aerial-canopy-poster.jpg"
-  videoObjectPosition="50% 45%"
 >
+  <Fragment slot="head">
+    <link rel="preload" href="/video/hero/misty-sunrise-poster.jpg" as="image" fetchpriority="high" />
+    <script is:inline type="application/ld+json" set:html={personJsonLd} />
+  </Fragment>
   <Nav />
   <main id="main">
     <Hero />
     <Metrics />
-    <Approach />
+    <CaseStudies />
+    <SelectedPapers />
     <About />
     <CareerHighlights />
-    <CaseStudies />
     <Experience />
+    <details class="site-shell"><summary class="py-5 font-heading text-2xl">How I approach conservation research</summary><Approach /></details>
     <CodePipelines />
     <Gallery />
     <Contact />
   </main>
   <Footer />
 </BaseLayout>
+
+<style is:global>
+  /* Defer off-screen layout while preserving space for anchor navigation. */
+  #main:has(.hero) > :is(#gallery, #highlights, #experience, #about, #code, #contact, #work) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 55rem;
+  }
+  #main:has(.hero) > #code {
+    contain-intrinsic-block-size: auto 230rem;
+  }
+  @media print {
+    #main:has(.hero) > section[id] { content-visibility: visible; }
+  }
+</style>

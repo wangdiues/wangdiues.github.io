@@ -20,21 +20,29 @@ export const SOCIAL = [
     href: "https://github.com/wangdiues",
   },
   {
-    label: "Website",
-    value: "wangdiues.netlify.app",
-    href: "https://wangdiues.netlify.app/",
+    label: "ResearchGate",
+    value: "Wangdi",
+    href: "https://www.researchgate.net/profile/Wangdi-Wangdi-3",
   },
 ];
 
 export type Repository = {
   name: string;
   description: string;
+  title?: string;
+  demo?: string;
   language?: string;
 };
 
 export const GITHUB_PROFILE = "https://github.com/wangdiues";
 
 export const REPOSITORIES: Repository[] = [
+  { name: 'forest_fire_burn_severity', title: 'Forest fire burn severity', description: 'Map the 2023 Mewang fire in seven notebooks using Python, R and QGIS. Results are provisional pending field checks.', demo: 'https://wangdiues.github.io/forest_fire_burn_severity/' },
+  { name: 'Thimphu-WUI-Workshop', title: 'Bhutan wildland–urban interface', description: 'Map the boundary between settlements and wildland using Thimphu as a worked example in RStudio.', demo: 'https://wangdiues.github.io/Thimphu-WUI-Workshop/' },
+  { name: 'lulc-mapping-training', title: 'Land cover mapping', description: 'A Bhutan course on satellite composites, classification and area estimates with Google Earth Engine.', demo: 'https://wangdiues.github.io/lulc-mapping-training/' },
+  { name: 'advanced-camera-trap-analytics', title: 'WildCount Learning Lab', description: 'Twenty modules on managing camera-trap records and analysing ecological data.', demo: 'https://wangdiues.github.io/advanced-camera-trap-analytics/' },
+  { name: 'quantEcolWorkshop', title: 'Quantitative ecology workshop', description: 'Workshop repository for quantitative ecology.' },
+  { name: 'layguel360-v0', title: 'Layguel 360', description: 'A Next.js project management platform for public-sector teams.' },
   {
     name: "camtrap_ecology_analytics",
     description:

@@ -37,8 +37,9 @@ test('the website reflects the current 2026 CV profile', () => {
   assert.match(hero, /<h1[^>]*>[\s\S]*Wangdi[\s\S]*<\/h1>/);
   assert.match(hero, /wangdi-profile-cutout-hd\.png/);
   assert.match(hero, /Senior Forestry Officer/);
-  assert.match(hero, /Forest Resources Planning &amp; Management Division/);
-  assert.match(hero, /Adjunct Lecturer/);
+  const about = readFileSync("src/components/sections/About.astro", "utf8");
+  assert.match(about, /Forest Resources Planning &amp; Management Division/);
+  assert.match(about, /Adjunct Lecturer/);
   assert.match(currentRole, /March 2026 - Present/);
   assert.match(teaching, /August 2026 - December 2026/);
   assert.match(project, /role: Team Leader/);
