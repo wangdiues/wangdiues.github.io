@@ -1,14 +1,6 @@
 ---
 import { smallestFirst } from '../lib/video-sources';
 
-// Fixed, muted, looping video background. Sits behind all content like
-// ConstellationCanvas does elsewhere, but shows footage instead of the
-// animated node graph. Heavily scrimmed and desaturated so any clip reads
-// as ambient texture for a dark portfolio rather than a bright travel clip,
-// and never intercepts pointer or keyboard interaction. Falls back to a
-// static poster frame on phones, slow or data-saver connections, and under
-// prefers-reduced-motion (see lib/ambient-video.ts).
-//
 // Brightness/contrast/saturation and scrim strength all read from the
 // global --video-* design tokens (tokens/tokens.json -> tokens.css) by
 // default, so tuning the look site-wide only requires editing tokens.
@@ -113,5 +105,5 @@ const styleVars = [
 <script>
   import { initAmbientVideos } from '../lib/ambient-video';
 
-  if (document.querySelector('#film')) initAmbientVideos('.video-background video', true);
+  initAmbientVideos();
 </script>

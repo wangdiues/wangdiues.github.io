@@ -135,7 +135,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   content: '';
-  opacity: 0.04;
+  opacity: 0.16;
   background-image:
     linear-gradient(var(--decor-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--decor-grid-line) 1px, transparent 1px);
@@ -249,6 +249,8 @@ a[href] {
   border: 1px solid var(--color-glass-border);
   background: var(--color-glass-bg);
   box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
 }
 
 .glass-panel::before {
@@ -270,6 +272,8 @@ a[href] {
 /* Lighter blur for compact chrome (nav pills, tags) where a full 16px blur
    would look heavier than the element itself. */
 .glass-panel-sm {
+  backdrop-filter: blur(var(--glass-blur-sm));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
 }
 
 .glass-panel-hover {
@@ -379,4 +383,18 @@ a[href] {
   .reading-shell {
     width: min(calc(100% - 3rem), 46rem);
   }
+}
+
+/* Rounded, raised controls with a recessed shadow on press. */
+.hero .hero-chip, .hero .hero-award-badge, .hero .glass-panel,
+#film, #theme-toggle, #nav-toggle, .nav-cta, .impact-tile {
+  box-shadow: inset 2px 3px 5px rgb(255 255 255 / 24%),
+    inset -3px -4px 7px rgb(0 0 0 / 19%), 0 6px 14px rgb(0 0 0 / 18%);
+}
+.hero a:active, #film:active, .impact-tile:active {
+  box-shadow: inset 2px 3px 6px rgb(0 0 0 / 28%);
+}
+.impact-tile { border-radius: 1.4rem; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .hero .hero-subtitle { overflow-wrap: anywhere; }
 }

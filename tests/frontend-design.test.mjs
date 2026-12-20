@@ -113,7 +113,7 @@ test('the hero is professionally structured, portrait-led, semantic, and image-o
   assert.match(hero, /import \{ Image \} from 'astro:assets'/);
   assert.match(hero, /wangdi-profile-cutout-hd\.png/);
   assert.match(hero, /alt="Portrait of Wangdi"/);
-  assert.match(hero, /object-fit:\s*contain/);
+  assert.match(hero, /object-fit:\s*cover/);
   assert.match(hero, /fetchpriority="high"/);
   assert.match(hero, /sizes="\(min-width: 1024px\)/);
   assert.match(homepage, /title="Wangdi \| Conservation research/);
@@ -149,11 +149,13 @@ test('career highlights are an accessible, indexed evidence summary linked to th
   assert.equal((highlights.match(/label:/g) ?? []).length, 8);
 });
 
-test('home uses one optional background clip and a native pointer', () => {
+test('home retains the two original films and glass portrait', () => {
   const layout = read('src/layouts/BaseLayout.astro');
   assert.doesNotMatch(layout, /<ConstellationCanvas|<CustomCursor/);
-  assert.doesNotMatch(read('src/pages/index.astro'), /background="video"/);
-  assert.match(read('src/components/sections/Hero.astro'), /Pause video/);
+  assert.match(read('src/pages/index.astro'), /aerial-canopy\.mp4/);
+  assert.match(read('src/components/sections/Hero.astro'), /hero-portrait-frame/);
+  assert.match(read('src/components/sections/Hero.astro'), /misty-sunrise\.mp4/);
+  assert.match(read('src/components/Nav.astro'), /Pause video/);
 });
 
 test('publication status badges use the three-accent NVIDIA palette with real semantic meaning', () => {
