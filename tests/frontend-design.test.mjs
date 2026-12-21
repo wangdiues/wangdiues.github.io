@@ -54,10 +54,18 @@ test('the NVIDIA NIM-inspired design system is persisted and token-driven, in bo
   assert.ok(contrast(tokenValue(tokens, 'light.accent'), lightRaised) >= 4.5);
 });
 
+test('light text palette remains readable over a black frame behind the 78% pale overlay', () => {
+  const tokens = JSON.parse(read('tokens/tokens.json'));
+  for (const key of ['text-primary', 'text-muted', 'accent', 'accent-gold']) {
+    assert.ok(contrast(tokenValue(tokens, 'light.' + key), '#c6c6c4') >= 4.5, key);
+  }
+  assert.match(read('src/components/sections/CaseStudies.astro'), /dark-section absolute/);
+});
+
 test('the type pairing keeps the validated serif/sans identity', () => {
   const tokens = JSON.parse(read('tokens/tokens.json'));
-  assert.match(tokens.font.heading.value, /Source Serif 4/);
-  assert.match(tokens.font.body.value, /Inter/);
+  assert.match(tokens.font.heading.value, /Crimson Pro/);
+  assert.match(tokens.font.body.value, /Atkinson Hyperlegible Next/);
 });
 
 test('the light/dark toggle is present, wired, and reversible — an owner-selected mechanism, not optional', () => {

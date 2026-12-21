@@ -65,7 +65,7 @@ const panels = studies.map((study) => {
                     ↗
                   </span>
                 </span>
-                <span class="hidden shrink-0 max-w-[10rem] truncate pt-2 text-right text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase sm:block">
+                <span class="hidden shrink-0 max-w-[10rem] text-balance pt-2 text-right text-xs font-medium tracking-wide text-[var(--color-text-muted)] uppercase sm:block">
                   {study.data.region}
                 </span>
               </a>
@@ -86,7 +86,7 @@ const panels = studies.map((study) => {
                 data-index={index}
                 aria-hidden={index === 0 ? undefined : 'true'}
                 class:list={[
-                  'media-dark absolute inset-0 transition-opacity duration-300',
+                  'dark-section absolute inset-0 transition-opacity duration-300',
                   index === 0 ? 'opacity-100' : 'pointer-events-none opacity-0',
                 ]}
               >
@@ -108,11 +108,11 @@ const panels = studies.map((study) => {
                     <span class="font-heading text-[10rem] leading-none text-nvidia-green-400/15">{initial}</span>
                   </div>
                 )}
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/92 via-ink-950/35 to-transparent" />
+                <div class="pointer-events-none absolute inset-0 project-shade" />
                 <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <p class="text-[0.65rem] font-semibold tracking-[0.16em] text-nvidia-green-300 uppercase">{study.data.region}</p>
                   <h3 class="project-preview-title mt-3 text-xl leading-snug text-paper-50 sm:text-2xl">{study.data.title}</h3>
-                  <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-paper-100/85">{study.data.impact}</p>
+                  <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-paper-100">{study.data.impact}</p>
                   <div class="mt-4 flex flex-wrap gap-2">
                     {study.data.methods.slice(0, 2).map((method) => <TagPill label={method} />)}
                   </div>
@@ -162,6 +162,7 @@ const panels = studies.map((study) => {
 </script>
 
 <style>
+  .project-shade { background: linear-gradient(to top, rgb(5 15 12 / 98%), rgb(5 15 12 / 82%) 53%, transparent 95%); }
   .project-list-title,
   .project-preview-title {
     overflow-wrap: break-word;

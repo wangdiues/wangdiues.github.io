@@ -72,6 +72,7 @@
 }
 
 .dark-section {
+  color: var(--color-text-primary);
   --color-ink-900: #0a0c0b;
   --color-ink-800: #131715;
   --color-ink-700: #232a26;
@@ -85,7 +86,7 @@
   --color-tag-blue-400: #4d94ff;
   --color-tag-purple-500: #8a2be2;
   --color-tag-purple-400: #b26eff;
-  --color-slate-400: #8f9891;
+  --color-slate-400: #d5ded9;
   --color-bg-base: var(--color-ink-950);
   --color-bg-raised: var(--color-ink-900);
   --color-text-primary: var(--color-paper-50);
@@ -168,7 +169,7 @@ h3,
 h4 {
   font-family: var(--font-heading);
   line-height: var(--leading-tight);
-  font-weight: 600;
+  font-weight: 640;
   color: var(--color-text-primary);
 }
 
@@ -461,4 +462,23 @@ html[data-surface="glass"] :is(.surface-panel,.glass-panel:not(.glass-panel-sm))
   html[data-surface="glass"] #site-header #nav-links {
     background: color-mix(in srgb, var(--color-bg-raised) 96%, transparent);
   }
+}
+
+/* Use the sans family for small labels, including semantic headings. */
+:is(h2,h3,h4).uppercase, .cv-section h3 { font-family: var(--font-body); }
+html[data-theme="light"] :is(input, select)::placeholder { color: var(--color-text-muted); opacity: 1; }
+html[data-theme="light"] #nav-links a[aria-current]:not(.nav-cta) {
+  color: #103822;
+  background-color: #d5e5da;
+}
+html[data-theme="light"] #pub-filter button[aria-pressed="true"] {
+  color: white;
+  background: #16412c;
+  border-color: #16412c;
+}
+html[data-theme="light"] #pub-list .text-xs { font-weight: 600; }
+html[data-theme="light"] #pub-list a { text-underline-offset: .2em; }
+html[data-theme="light"] .hero .hero-link { color: #ffda83; }
+html[data-theme="light"][data-surface="glass"] .hero :is(.hero-bio-card,.profile-card,.hero-subtitle) {
+  background-color: rgb(10 26 33 / 80%);
 }

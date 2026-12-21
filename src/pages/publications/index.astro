@@ -66,7 +66,7 @@ const counts = Object.fromEntries(
 
     <div class="mt-6 sm:mt-10 grid gap-3 min-[380px]:grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[1fr_10rem]">
       <label>Search publications
-        <input id="query" type="search" placeholder="Title, author, topic or journal" class="mt-2 block min-h-12 w-full rounded-lg border bg-[var(--color-bg-raised)] px-3" />
+        <input id="query" type="search" placeholder="Title, author or topic" class="mt-2 block min-h-12 w-full rounded-lg border bg-[var(--color-bg-raised)] px-3" />
       </label>
       <label>Year
         <select id="year" class="mt-2 block min-h-12 w-full rounded-lg border bg-[var(--color-bg-raised)] px-3">
@@ -89,7 +89,7 @@ const counts = Object.fromEntries(
                 aria-pressed="false"
                 class="min-h-11 rounded-full border border-[var(--color-border-subtle)] bg-transparent px-4 py-2 text-sm text-[var(--color-text-muted)] hover:border-[var(--color-text-primary)] hover:text-[var(--color-text-primary)]"
               >
-                {f.label} <span class="tabular-nums opacity-70">{counts[f.key]}</span>
+                {f.label} <span class="tabular-nums font-semibold">{counts[f.key]}</span>
               </button>
               {i < pipeline.length - 1 && (
                 <span class="select-none text-[var(--color-text-muted)]" aria-hidden="true">
@@ -109,7 +109,7 @@ const counts = Object.fromEntries(
               aria-pressed={f.key === 'all' ? 'true' : 'false'}
               class="min-h-11 rounded-full border border-[var(--color-border-subtle)] bg-transparent px-4 py-2 text-sm text-[var(--color-text-muted)] hover:border-[var(--color-text-primary)] hover:text-[var(--color-text-primary)]"
             >
-              {f.label} <span class="tabular-nums opacity-70">{counts[f.key]}</span>
+              {f.label} <span class="tabular-nums font-semibold">{counts[f.key]}</span>
             </button>
           ))
         }

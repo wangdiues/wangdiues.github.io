@@ -142,7 +142,7 @@ const professionalDevelopment = [
     <section class="cv-section">
       <h2>Education</h2>
       <p class="font-semibold">Bachelor of Science (Honours) in Forestry — First Class</p>
-      <p class="text-sm opacity-80">College of Natural Resources, Royal University of Bhutan · July 2017 – June 2021 · Overall grade 79%</p>
+      <p class="text-sm text-[var(--color-text-muted)]">College of Natural Resources, Royal University of Bhutan · July 2017 – June 2021 · Overall grade 79%</p>
       <ul>
         <li>
           Thesis: Analysis of Physical and Chemical Properties of Natural Salt Licks and Determination of Animal Presence
@@ -186,7 +186,7 @@ const professionalDevelopment = [
       <p class="font-semibold">
         <a href="https://www.conservationleadershipprogramme.org/project/bhutans-first-gps-ai-study-great-hornbills/" target="_blank" rel="noopener noreferrer">Connected Skies: Bhutan's First GPS-AI Study Empowering Communities to Protect Great Hornbills</a>
       </p>
-      <p class="text-sm opacity-80">Team Leader · 2026 CLP Future Conservationist Team Award</p>
+      <p class="text-sm text-[var(--color-text-muted)]">Team Leader · 2026 CLP Future Conservationist Team Award</p>
       <ul>
         <li>
           Leading a multidisciplinary project combining GPS-GSM tracking, AI-assisted bioacoustic monitoring, field ecology, and community engagement for Great Hornbill conservation in south-central Bhutan.
@@ -203,7 +203,7 @@ const professionalDevelopment = [
         jobs.map((job) => (
           <div class="mb-5 border-l-2 border-[var(--color-accent)] pl-5">
             <p class="font-semibold">{job.data.title} — {job.data.company}</p>
-            <p class="text-sm opacity-80">
+            <p class="text-sm text-[var(--color-text-muted)]">
               {job.data.location} · {job.data.range}
             </p>
             <ul>
@@ -249,7 +249,7 @@ const professionalDevelopment = [
 
     <section class="cv-section">
       <h2>Code &amp; data repositories</h2>
-      <p class="mb-3 text-sm opacity-80">
+      <p class="mb-3 text-sm text-[var(--color-text-muted)]">
         Reproducible analysis pipelines on
         <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">GitHub (@wangdiues)</a>:
       </p>
@@ -272,7 +272,7 @@ const professionalDevelopment = [
       <button
         type="button"
         onclick="window.print()"
-        class="min-h-11 rounded-full border border-nvidia-green-400 bg-nvidia-green-400 px-6 py-2.5 font-medium text-ink-950 hover:bg-nvidia-green-300"
+        class="min-h-11 rounded-full border border-nvidia-green-400 bg-nvidia-green-400 px-6 py-2.5 font-medium text-[var(--color-on-accent-solid)] hover:bg-nvidia-green-300"
       >
         Print / Save as PDF
       </button>
