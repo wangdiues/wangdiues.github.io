@@ -388,3 +388,77 @@ a[href] {
 @media (max-width: 480px) {
   .hero .hero-subtitle { overflow-wrap: anywhere; }
 }
+
+@media (max-width: 1023px) {
+  html { scroll-behavior: auto; }
+  .hero-enter { animation: none; }
+}
+
+/* Phone layout: preserve room for long research titles and tap targets. */
+@media (max-width: 639px) {
+  :root {
+    --type-h1: clamp(2rem, 8vw, 2.75rem);
+    --type-h2: clamp(1.7rem, 7.1vw, 2.1rem);
+    --type-h3: 1.35rem;
+    --type-lead: 1.05rem;
+  }
+  .section-space { padding-block: 2.2rem; }
+  .section-space :is(.mt-12,.mt-14,.mt-16) { margin-top: 1.6rem; }
+  .section-space .text-sm, #pub-list .text-sm { font-size: .955rem; line-height: 1.55; }
+  .section-space .text-xs, #pub-list .text-xs { font-size: .84rem; line-height: 1.5; }
+  .section-space :is(h2,h3) { line-height: 1.22; overflow-wrap: anywhere; }
+  #work-list a { gap: 0; padding-block: 1.1rem; }
+  #work-list a > span:first-child { gap: .65rem; }
+  #work-list .project-list-title { color: var(--color-text-primary); }
+  #code .glass-panel, #experience li.glass-panel { padding: 1.15rem; }
+  #code select, #query, #year { font-size: 1rem; max-width: 100%; min-width: 0; }
+  #main.pt-36 { padding-top: 6rem; }
+  #pub-filter > div > span { display: none; }
+  #pub-filter button { flex: 1 0 auto; padding-inline: .65rem; }
+  #pub-filter button { min-height: 2.75rem; font-size: .9rem; }
+  #pub-list > li { min-width: 0; gap: .65rem; }
+  #pub-list > li > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+  #pub-list > li > div:first-child > * { margin: 0; }
+  #pub-list > li > div:first-child img { max-width: 3rem; }
+  #pub-list .publication-list-title { font-size: 1.25rem; line-height: 1.35; }
+  #contact .glass-panel > :is(div,dl) { padding-inline: 1.25rem; }
+  #contact dd a { display: inline-block; padding-block: .4rem; }
+  #contact dt { font-size: .8rem; }
+}
+
+/* Frosted surfaces retain the same measurements as their clay counterparts. */
+html[data-surface="glass"],
+html[data-surface="glass"] .dark-section {
+  --clay-face: color-mix(in srgb, var(--color-bg-raised) 66%, transparent);
+  --clay-raised: color-mix(in srgb, var(--color-bg-raised) 74%, transparent);
+  --clay-panel: inset 0 0 0 1px var(--color-glass-border), var(--shadow-glass);
+  --clay-small: inset 0 0 0 1px var(--color-glass-border), 0 2px 8px rgb(0 0 0 / 12%);
+  --clay-down: inset 0 0 0 1px var(--color-glass-border);
+}
+html[data-surface="glass"] :is(.glass-panel, .surface-panel, .profile-card, .hero-bio-card, .hero-subtitle, .hero-portrait-frame, .clay-secondary) {
+  -webkit-backdrop-filter: blur(15px) saturate(125%);
+  backdrop-filter: blur(15px) saturate(125%);
+}
+html[data-surface="glass"] .hero .hero-portrait-frame {
+  background: rgb(255 255 255 / 9%);
+  border-radius: 1.3rem;
+}
+html[data-surface="glass"] .hero .hero-portrait-frame::after { box-shadow: none; }
+html[data-surface="glass"] .hero .hero-portrait { background: transparent; }
+html[data-surface="glass"] .hero :is(.profile-card,.hero-bio-card,.hero-subtitle) {
+  background: rgb(15 23 42 / 72%);
+  border-radius: 1rem;
+}
+html[data-surface="glass"] .hero :is(.hero-chip,.hero-award-badge-static) {
+  background: rgb(255 255 255 / 9%);
+}
+html[data-surface="glass"] .hero a.hero-award-badge {
+  background: rgb(240 196 101 / 14%);
+}
+html[data-surface="glass"] .hero a.hero-award-badge:hover { background: rgb(240 196 101 / 24%); }
+html[data-surface="glass"] :is(.surface-panel,.glass-panel:not(.glass-panel-sm)) { border-radius: 1rem; }
+@media (max-width: 1279px) {
+  html[data-surface="glass"] #site-header #nav-links {
+    background: color-mix(in srgb, var(--color-bg-raised) 96%, transparent);
+  }
+}

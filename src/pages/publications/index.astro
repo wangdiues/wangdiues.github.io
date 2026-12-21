@@ -59,12 +59,12 @@ const counts = Object.fromEntries(
         title="Publications, plans, and strategies."
         lede="Peer-reviewed work, manuscripts under review, and institutional planning documents spanning wildlife ecology, forest ecosystems, climate vulnerability, and governance."
       />
-      <p class="font-heading text-5xl text-nvidia-green-300 tabular-nums" aria-label={`${publications.length} total outputs`}>
+      <p class="hidden sm:block font-heading text-5xl text-nvidia-green-300 tabular-nums" aria-label={`${publications.length} total outputs`}>
         {String(publications.length).padStart(2, '0')}
       </p>
     </div>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-[1fr_10rem]">
+    <div class="mt-6 sm:mt-10 grid gap-3 min-[380px]:grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[1fr_10rem]">
       <label>Search publications
         <input id="query" type="search" placeholder="Title, author, topic or journal" class="mt-2 block min-h-12 w-full rounded-lg border bg-[var(--color-bg-raised)] px-3" />
       </label>
@@ -75,7 +75,7 @@ const counts = Object.fromEntries(
         </select>
       </label>
     </div>
-    <div id="pub-filter" class="surface-panel mt-12 rounded-[var(--radius-lg)] p-5 sm:p-6" role="group" aria-label="Filter publications by status">
+    <div id="pub-filter" class="surface-panel mt-6 sm:mt-12 rounded-[var(--radius-lg)] p-5 sm:p-6" role="group" aria-label="Filter publications by status">
       <p class="text-xs font-medium tracking-wider text-[var(--color-text-muted)] uppercase">
         Manuscript pipeline
       </p>

@@ -51,6 +51,7 @@ const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
     <script is:inline>
       (function () {
         try {
+          document.documentElement.dataset.surface = localStorage.getItem('surface') === 'glass' ? 'glass' : 'clay';
           var stored = localStorage.getItem('theme');
           var theme =
             stored === 'light' || stored === 'dark'
@@ -60,6 +61,7 @@ const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
                 : 'dark';
           document.documentElement.dataset.theme = theme;
         } catch (_error) {
+          document.documentElement.dataset.surface = 'clay';
           document.documentElement.dataset.theme = 'dark';
         }
       })();

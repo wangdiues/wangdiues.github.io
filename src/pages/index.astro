@@ -78,6 +78,9 @@ const personJsonLd = JSON.stringify({
   #main:has(.hero) > #code {
     contain-intrinsic-block-size: auto 230rem;
   }
+  @media screen and (max-width: 1023px) {
+    #main:has(.hero):not(:has(:target)) > section[id] { content-visibility: visible; }
+  }
   @media print {
     #main:has(.hero) > section[id] { content-visibility: visible; }
   }

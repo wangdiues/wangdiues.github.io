@@ -19,7 +19,7 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
 <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300">
   <nav
     aria-label="Primary"
-    class="site-shell relative flex h-20 items-center justify-between"
+    class="site-shell relative flex h-16 sm:h-20 items-center justify-between"
   >
     <a href="/" class="group order-1 flex min-h-11 items-center gap-3 pr-3 font-heading text-lg font-semibold text-[var(--color-text-primary)]">
       <span class="glass-panel glass-panel-sm glass-panel-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-1.5">
@@ -28,7 +28,16 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
       <span class="sr-only">Wangdi — Home</span>
     </a>
 
-    <div class="order-3 flex items-center gap-2">
+    <div class="appearance order-3 flex items-center gap-2">
+      <fieldset class="surface-picker">
+        <legend class="sr-only">Surface style</legend>
+        {['Glass', 'Clay'].map(label => (
+          <label>
+            <input type="radio" class="sr-only" name="surface" value={label.toLowerCase()} checked={label === 'Clay'} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
       <button id="film" hidden type="button" class="glass-panel glass-panel-sm h-11 w-11 rounded-full" aria-label="Pause video" title="Pause video">
         <span aria-hidden="true">Ⅱ</span>
       </button>
@@ -103,6 +112,50 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
 </header>
 
 <style>
+  .surface-picker {
+    display: flex;
+    border-radius: 2rem;
+    padding: 3px;
+    background: var(--clay-face);
+    box-shadow: var(--clay-down);
+  }
+  .surface-picker label { cursor: pointer; position: relative; }
+  .surface-picker span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: .8rem;
+    font-size: .875rem;
+    font-weight: 600;
+    border-radius: 2rem;
+  }
+  .surface-picker input:focus-visible + span {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  :global(html[data-surface="glass"]) .surface-picker input[value="glass"] + span,
+  :global(html:not([data-surface="glass"])) .surface-picker input[value="clay"] + span {
+    color: var(--color-on-accent-solid);
+    background: var(--color-accent-solid);
+    box-shadow: var(--clay-small);
+  }
+  :global(html[data-surface="glass"]) #site-header {
+    background: color-mix(in srgb, var(--color-bg-base) 76%, transparent);
+    box-shadow: inset 0 -1px var(--color-glass-border);
+  }
+  @media (max-width: 420px) {
+    .surface-picker span { padding-inline: .4rem; font-size: .82rem; }
+    .appearance { gap: 5px; }
+    #site-header nav > a { padding-right: 0; }
+  }
+  @media (max-width: 349px) {
+    #site-header nav { width: calc(100% - 1rem); }
+    #site-header nav > a > span:first-child { width: 44px; height: 44px; }
+    .appearance { gap: 4px; }
+    .surface-picker span { padding-inline: .25rem; }
+  }
+
   #site-header {
     background: color-mix(in srgb, var(--clay-face) 84%, transparent);
     backdrop-filter: blur(12px);
@@ -128,6 +181,24 @@ const routeIsCurrent = (route?: string) => route && pathname.startsWith(route);
 </style>
 
 <script>
+  const surfaces = document.querySelectorAll<HTMLInputElement>('.surface-picker input');
+  function selectSurface(value: string | null | undefined) {
+    const selected = value === 'glass' ? 'glass' : 'clay';
+    document.documentElement.dataset.surface = selected;
+    surfaces.forEach(input => { input.checked = input.value === selected; });
+  }
+  selectSurface(document.documentElement.dataset.surface);
+  surfaces.forEach(input => input.addEventListener('change', () => {
+    selectSurface(input.value);
+    try { localStorage.setItem('surface', input.value); } catch { /* In-memory selection still works. */ }
+  }));
+  window.addEventListener('storage', event => {
+    if (event.key === 'surface') selectSurface(event.newValue);
+  });
+  window.addEventListener('pageshow', () => {
+    try { selectSurface(localStorage.getItem('surface')); } catch { /* Keep the current choice. */ }
+  });
+
   const header = document.getElementById('site-header');
   const SCROLL_THRESHOLD = 24;
 
