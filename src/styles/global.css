@@ -427,37 +427,84 @@ a[href] {
   #contact dt { font-size: .8rem; }
 }
 
-/* Frosted surfaces retain the same measurements as their clay counterparts. */
+/* Release the entrance animation’s opacity layer so glass can sample the video. */
+html[data-surface="glass"] .hero-enter { animation-fill-mode: backwards; }
+
+/* Deep glass. Inset reflections and a masked bevel leave the layout intact. */
 html[data-surface="glass"],
 html[data-surface="glass"] .dark-section {
-  --clay-face: color-mix(in srgb, var(--color-bg-raised) 66%, transparent);
-  --clay-raised: color-mix(in srgb, var(--color-bg-raised) 74%, transparent);
-  --clay-panel: inset 0 0 0 1px var(--color-glass-border), var(--shadow-glass);
-  --clay-small: inset 0 0 0 1px var(--color-glass-border), 0 2px 8px rgb(0 0 0 / 12%);
-  --clay-down: inset 0 0 0 1px var(--color-glass-border);
+  --glass-filter: blur(28px) saturate(155%);
+  --glass-sheen: linear-gradient(126deg, rgb(255 255 255 / 12%), transparent 30%, transparent 70%, rgb(184 239 255 / 7%));
+  --glass-rim: 4px;
+  --clay-face: color-mix(in srgb, var(--color-bg-raised) 68%, transparent);
+  --clay-raised: color-mix(in srgb, var(--color-bg-raised) 78%, transparent);
+  --clay-panel:
+    inset 0 0 0 1px rgb(255 255 255 / 40%),
+    inset 2px 3px 8px rgb(255 255 255 / 15%),
+    inset -3px -5px 10px rgb(7 34 46 / 19%),
+    0 4px 8px rgb(4 20 26 / 13%), 0 16px 36px -10px rgb(4 19 27 / 36%);
+  --clay-small:
+    inset 0 0 0 1px rgb(255 255 255 / 32%),
+    inset 0 2px 3px rgb(255 255 255 / 27%),
+    inset 0 -2px 3px rgb(5 25 36 / 21%),
+    0 3px 7px rgb(4 20 26 / 15%);
+  --clay-down: inset 0 0 0 1px var(--color-glass-border), inset 0 2px 5px rgb(4 20 26 / 25%);
 }
-html[data-surface="glass"] :is(.glass-panel, .surface-panel, .profile-card, .hero-bio-card, .hero-subtitle, .hero-portrait-frame, .clay-secondary) {
-  -webkit-backdrop-filter: blur(15px) saturate(125%);
-  backdrop-filter: blur(15px) saturate(125%);
+html[data-surface="glass"] :is(.glass-panel,.surface-panel,.profile-card,.hero-bio-card,.hero-subtitle,.hero-portrait-frame,.clay-secondary) {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+html[data-surface="glass"] :is(.glass-panel:not(.glass-panel-sm),.surface-panel,.hero .profile-card,.hero .hero-bio-card,.hero .hero-portrait-frame) {
+  position: relative;
+  border-radius: 1.6rem;
+  background-image: var(--glass-sheen);
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  html[data-surface="glass"] :is(.glass-panel:not(.glass-panel-sm),.surface-panel,.hero .profile-card,.hero .hero-bio-card,.hero .hero-portrait-frame)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: var(--glass-rim);
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgb(255 255 255 / 82%), rgb(215 250 255 / 12%) 24%, transparent 45%, rgb(180 227 240 / 22%) 63%, transparent 78%, rgb(255 255 255 / 65%));
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+  }
 }
 html[data-surface="glass"] .hero .hero-portrait-frame {
-  background: rgb(255 255 255 / 9%);
-  border-radius: 1.3rem;
+  --glass-rim: 7px;
+  background-color: rgb(220 245 255 / 16%);
+  border-radius: 2.2rem;
 }
-html[data-surface="glass"] .hero .hero-portrait-frame::after { box-shadow: none; }
+html[data-surface="glass"] .hero .hero-portrait-frame::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%), 0 2px 5px rgb(0 17 24 / 25%);
+}
 html[data-surface="glass"] .hero .hero-portrait { background: transparent; }
 html[data-surface="glass"] .hero :is(.profile-card,.hero-bio-card,.hero-subtitle) {
-  background: rgb(15 23 42 / 72%);
-  border-radius: 1rem;
+  background-color: rgb(10 26 39 / 75%);
 }
 html[data-surface="glass"] .hero :is(.hero-chip,.hero-award-badge-static) {
-  background: rgb(255 255 255 / 9%);
+  background: linear-gradient(rgb(255 255 255 / 15%),rgb(223 244 255 / 6%));
 }
 html[data-surface="glass"] .hero a.hero-award-badge {
   background: rgb(240 196 101 / 14%);
 }
 html[data-surface="glass"] .hero a.hero-award-badge:hover { background: rgb(240 196 101 / 24%); }
-html[data-surface="glass"] :is(.surface-panel,.glass-panel:not(.glass-panel-sm)) { border-radius: 1rem; }
+@media (max-width: 1023px) {
+  html[data-surface="glass"] .hero .hero-portrait-frame {
+    --glass-rim: 4px;
+    border-radius: 1.4rem;
+  }
+}
+@media (max-width: 639px) {
+  html[data-surface="glass"], html[data-surface="glass"] .dark-section {
+    --glass-filter: blur(21px) saturate(145%);
+    --glass-rim: 3px;
+  }
+}
 @media (max-width: 1279px) {
   html[data-surface="glass"] #site-header #nav-links {
     background: color-mix(in srgb, var(--color-bg-raised) 96%, transparent);
